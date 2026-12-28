@@ -1,0 +1,54 @@
+{
+    "name": "darory/dov",
+    "description": "PHP and Laravel client for DOV by Darory: upload videos, embed the protected player and receive webhooks.",
+    "keywords": ["video", "darory", "dov", "video-hosting", "hls", "laravel", "webhook"],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://dov.darory.com",
+    "authors": [
+        {
+            "name": "Darory",
+            "homepage": "https://darory.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.5"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "suggest": {
+        "illuminate/support": "Laravel integration: config, facade, Blade player, webhook route and events (Laravel 10 to 13)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Darory\\Dov\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Darory\\Dov\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Darory\\Dov\\Laravel\\DovServiceProvider"
+            ],
+            "aliases": {
+                "Dov": "Darory\\Dov\\Laravel\\Facades\\Dov"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
