@@ -18,6 +18,7 @@ final class Video
      * @param  int|null  $duration  Seconds.
      * @param  string|null  $durationFormatted  E.g. 02:22 or 01:05:09.
      * @param  array<string, mixed>  $raw  The data as DOV sent it.
+     * @param  string|null  $logoUrl  The account's logo, if it has one. The player already shows it.
      */
     public function __construct(
         public readonly string $id,
@@ -26,6 +27,7 @@ final class Video
         public readonly ?int $duration = null,
         public readonly ?string $durationFormatted = null,
         public readonly array $raw = [],
+        public readonly ?string $logoUrl = null,
     ) {}
 
     /**
@@ -40,6 +42,7 @@ final class Video
             duration: is_numeric($data['duration'] ?? null) ? (int) $data['duration'] : null,
             durationFormatted: isset($data['duration_formatted']) ? (string) $data['duration_formatted'] : null,
             raw: $data,
+            logoUrl: isset($data['logo_url']) ? (string) $data['logo_url'] : null,
         );
     }
 

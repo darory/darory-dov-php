@@ -96,6 +96,7 @@ $link = Dov::embed($lesson->video, viewerId: $user->id, viewerName: $user->name,
 
 $link->url;        // for your own <iframe>
 $link->expiresIn;  // seconds
+$link->video;      // title, duration, logoUrl...
 ```
 
 > **Request a new link for every page view and don't cache it.** The first device that opens a link locks it to itself, so a cached link fails for the next viewer, or for the same viewer on another device.
@@ -113,6 +114,7 @@ $video->title;
 $video->status;             // processing, ready or failed
 $video->duration;           // 142
 $video->durationFormatted;  // 02:22
+$video->logoUrl;            // your account's logo, or null; the player already shows it
 
 Dov::exists($id);           // true or false
 ```

@@ -37,7 +37,7 @@ class FakeDov implements DovClient
     /**
      * Add a video that exists in the account. Every other video is "not found".
      */
-    public function withVideo(string $id, ?string $title = null, ?int $duration = null, string $status = Video::READY): static
+    public function withVideo(string $id, ?string $title = null, ?int $duration = null, string $status = Video::READY, ?string $logoUrl = null): static
     {
         $this->videos[$id] = Video::fromArray([
             'video_id' => $id,
@@ -45,6 +45,7 @@ class FakeDov implements DovClient
             'status' => $status,
             'duration' => $duration,
             'duration_formatted' => $duration === null ? null : gmdate($duration >= 3600 ? 'H:i:s' : 'i:s', $duration),
+            'logo_url' => $logoUrl,
         ]);
 
         return $this;

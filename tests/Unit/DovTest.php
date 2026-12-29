@@ -63,10 +63,11 @@ class DovTest extends TestCase
 
     public function test_it_gets_a_video(): void
     {
-        $video = $this->dov([200, ['valid' => true, 'video_id' => 'abc', 'title' => 'T', 'duration' => 142, 'duration_formatted' => '02:22', 'status' => 'ready']])
+        $video = $this->dov([200, ['valid' => true, 'video_id' => 'abc', 'title' => 'T', 'duration' => 142, 'duration_formatted' => '02:22', 'status' => 'ready', 'logo_url' => 'https://dov.test/logo.png']])
             ->video('https://dov.darory.com/embed/abc?signature=x');
 
         $this->assertSame(['abc', 'T', 142, '02:22', true], [$video->id, $video->title, $video->duration, $video->durationFormatted, $video->isReady()]);
+        $this->assertSame('https://dov.test/logo.png', $video->logoUrl);
 
         $request = $this->history[0]['request'];
         $this->assertSame('https://dov.test/api/v1/videos/abc', (string) $request->getUri());
@@ -90,6 +91,7 @@ class DovTest extends TestCase
         parse_str($this->history[0]['request']->getUri()->getQuery(), $query);
         $this->assertSame(['watermark' => '0', 'autoplay' => '1', 'start' => '30', 'viewer_id' => '7', 'viewer_name' => 'Sara', 'expires_in' => '600'], $query);
         $this->assertSame(170, $link->expiresIn);
+        $this->assertNull($link->video->logoUrl);
         $this->assertStringContainsString('src="https://dov.test/embed/abc?a=1&amp;b=2"', $link->iframe());
         $this->assertStringContainsString('A &quot;quoted&quot; title', $link->iframe());
     }
